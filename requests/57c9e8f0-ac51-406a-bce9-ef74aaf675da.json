@@ -6,8 +6,77 @@
   "action": "default",
   "version": "v3.4.2",
   "actor": "ymaheshwari1",
-  "status": "running",
+  "status": "completed",
   "createdAt": "2026-11-30T11:06:54.924Z",
   "steps": [],
-  "runUrl": "https://github.com/hotwax/job-manager/actions/runs/46406196905"
+  "runUrl": "https://github.com/hotwax/job-manager/actions/runs/46406196905",
+  "plan": {
+    "schemaVersion": 1,
+    "id": "57c9e8f0-ac51-406a-bce9-ef74aaf675da",
+    "repo": "hotwax/job-manager",
+    "actor": "ymaheshwari1",
+    "toolsSha": "ec2e10970b12f022aa8e840ebb98a13b35f23bca",
+    "action": "default",
+    "environment": "uat",
+    "version": "v3.4.2",
+    "targetDefault": null,
+    "build": [
+      "v3.4.2"
+    ],
+    "added": [],
+    "replaced": [],
+    "removed": [],
+    "retained": [
+      "v3.5.0",
+      "v3.4.2"
+    ],
+    "previousDefault": "v3.5.0",
+    "nextDefault": "v3.4.2",
+    "rootChanges": true,
+    "confirmation": null,
+    "app": {
+      "id": "job-manager",
+      "repo": "hotwax/job-manager",
+      "name": "job-manager"
+    },
+    "target": {
+      "project": "hotwax-digital-commerce",
+      "site": "job-manager-uat",
+      "environment": "uat",
+      "origin": "https://job-manager-uat.web.app"
+    },
+    "baseFingerprint": "4e2f490e4dc461a6eb6adf0bcf3a9a1fee6fcbff1dc275b9bae8cde237fc206a",
+    "baseRelease": "sites/job-manager-uat/channels/live/releases/1793278754189000",
+    "sources": [
+      {
+        "version": "v3.4.2",
+        "appCommit": "205f34482eed65c1977170be2cd5326e09d96cb5",
+        "frameworkCommit": "13f9c2f19c5bd4ca2549df46a15668cb853b1c1b",
+        "frameworkPin": "v1.6.0",
+        "appId": "JOB_MANAGER",
+        "config": {
+          "appId": "JOB_MANAGER",
+          "environmentTypeId": "AppEnvDev",
+          "buildVersion": ""
+        }
+      }
+    ],
+    "sourceCommits": [
+      {
+        "version": "v3.4.2",
+        "appCommit": "205f34482eed65c1977170be2cd5326e09d96cb5",
+        "frameworkCommit": "13f9c2f19c5bd4ca2549df46a15668cb853b1c1b",
+        "frameworkPin": "v1.6.0",
+        "appId": "JOB_MANAGER"
+      }
+    ],
+    "createdAt": "2026-11-30T11:07:00.944Z",
+    "expiresAt": "2026-11-30T12:07:00.944Z",
+    "writable": true,
+    "warnings": [
+      "Users of the main URL receive this rebuilt Default. Pinned releases remain hosted."
+    ],
+    "planSha": "e578594058ae47a12a530178c73976bc7a9fc3da"
+  },
+  "finishedAt": "2026-11-30T11:07:03.788Z"
 }
