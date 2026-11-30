@@ -16,7 +16,7 @@ import { loadingController } from '@ionic/vue';
 import emitter from "@/event-bus"
 import { Settings } from 'luxon'
 import router from './router';
-import { FastTravel, translate, useSessionChangeAlert } from '@common';
+import { FastTravel, translate, useSessionChangeAlert, useAppUpdate } from '@common';
 import { useUserStore } from '@/store/user';
 
 const loader = ref(null) as any
@@ -49,7 +49,11 @@ function dismissLoader() {
   }
 }
 
+// Shows the framework's update toast; it never reloads on its own, so unsaved work is safe.
+const { startAppUpdateWatch } = useAppUpdate();
+
 onMounted(async () => {
+  startAppUpdateWatch();
   loader.value = await loadingController
     .create({
       message: translate("Click the backdrop to dismiss."),
