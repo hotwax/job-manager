@@ -744,7 +744,7 @@ const refreshData = async () => {
       jobStore.fetchJobs(),
       systemMessageStore.fetchSystemMessages({ pageSize: 50 }),
       systemMessageStore.fetchSystemMessageTypes(),
-      mdmStore.fetchDataManagerLogs({ pageSize: 50 }),
+      mdmStore.fetchDataManagerLogs({ pageSize: 50, pageIndex: 0 }),
       mdmStore.fetchConfigs(),
       utilStore.fetchStatusItemsByType("SystemMessage"),
       utilStore.fetchStatusItemsByType("DataManagerLog")
