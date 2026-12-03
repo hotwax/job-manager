@@ -87,7 +87,7 @@
         </div>
         <div class="ion-text-end">
           <p class="overline">{{ translate("Built: ", { builtDateTime: getDateTime(appInfo.builtTime) }) }}</p>
-          <ion-button v-if="userStore.getPwaState.updateExists" @click="refreshApp()" fill="outline" color="dark" size="small">{{ translate("Update") }}</ion-button>
+          <ion-button v-if="updateAvailable" @click="applyUpdate" data-testid="settings-app-update-btn" fill="outline" color="dark" size="small">{{ translate("Update") }}</ion-button>
         </div>
       </div>
 
@@ -214,7 +214,7 @@
 </template>
 
 <script setup lang="ts">
-import { cookieHelper, commonUtil, translate, DxpLogsModal } from "@common";
+import { cookieHelper, commonUtil, translate, DxpLogsModal, useAppUpdate } from "@common";
 import { useAuth, isMoquiOmsRef } from "@common/composables/useAuth";
 import { IonAvatar, IonButton, IonButtons, IonCard, IonCardContent, IonCardHeader, IonCardSubtitle, IonCardTitle, IonContent, IonHeader, IonIcon, IonItem, IonMenuButton, IonPage, IonSelect, IonSelectOption, IonTitle, IonToolbar, IonModal, IonFab, IonFabButton, IonRadioGroup, IonSpinner, IonList, IonListHeader, IonRadio, IonSearchbar, IonLabel, modalController } from "@ionic/vue";
 import { closeOutline, openOutline, saveOutline, checkmarkCircle, closeCircle, syncOutline, documentTextOutline } from "ionicons/icons";
@@ -328,11 +328,7 @@ const appInfo = (import.meta.env.VITE_APP_VERSION_INFO ? JSON.parse(import.meta.
 const appVersion = appInfo.branch ? (appInfo.branch + "-" + appInfo.revision) : appInfo.tag;
 const getDateTime = (time: any) => time ? DateTime.fromMillis(time).setZone(userStore.current.timeZone).toLocaleString(DateTime.DATETIME_MED) : DateTime.now();
 
-const refreshApp = () => {
-  userStore.updatePwaState({ registration: userStore.getPwaState.registration, updateExists: false })
-  if (!userStore.getPwaState.registration || !userStore.getPwaState.registration.waiting) return
-  userStore.getPwaState.registration.waiting.postMessage({ type: 'SKIP_WAITING' })
-}
+const { updateAvailable, applyUpdate } = useAppUpdate();
 
 const setProductStore = (event: any) => {
   // If the value is same, no need to update

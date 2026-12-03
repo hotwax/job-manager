@@ -17,10 +17,6 @@ export const useUserStore = defineStore("user", {
       storeName: "None",
     } as any,
     productStoreCategories: {} as any,
-    pwaState: {
-      updateExists: false,
-      registration: null as any,
-    },
     timeZones: [] as any,
     oms: "",
     // The app version this deployment is pinned to. undefined = not resolved yet, "" = no version
@@ -40,7 +36,6 @@ export const useUserStore = defineStore("user", {
     getUserProfile: (state: any) => state.current,
     getCurrentShopifyConfig: (state: any) => state.currentShopifyConfig,
     getProductStoreCategories: (state: any) => state.productStoreCategories,
-    getPwaState: (state: any) => state.pwaState,
     getCurrentProductStore: (state: any) => state.currentProductStore,
     getUserTimeZone: (state: any) => state.current.timeZone,
     getAvailableTimeZones: (state: any) => state.timeZones,
@@ -222,11 +217,6 @@ export const useUserStore = defineStore("user", {
       }
       this.currentProductStore = productStore;
       await this.fetchShopifyConfig(productStore.productStoreId);
-    },
-
-    updatePwaState(payload: any) {
-      this.pwaState.registration = payload.registration;
-      this.pwaState.updateExists = payload.updateExists;
     },
 
     async fetchShopifyConfig(productStoreId: string) {

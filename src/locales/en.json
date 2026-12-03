@@ -1,4 +1,6 @@
 {
+  "Dismiss": "Dismiss",
+  "New version available, click update to get latest version": "New version available, click update to get latest version",
   "This page requires backend version {version} or newer.": "This page requires backend version {version} or newer.",
   "Run history is unavailable on this server. Contact your administrator.": "Run history is unavailable on this server. Contact your administrator.",
   "Exact job name": "Exact job name",
