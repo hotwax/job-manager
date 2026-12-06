@@ -115,7 +115,7 @@
               </div>
 
               <div class="filter-item">
-                <ion-item id="config-filter-trigger" button lines="none" class="config-filter-trigger">
+                <ion-item id="config-filter-trigger" button detail lines="none" class="config-filter-trigger">
                   <ion-label>
                     <p>{{ translate("Config") }}</p>
                     {{ selectedConfigText }}
